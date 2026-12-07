@@ -1,0 +1,45 @@
+{
+  "name": "magpie-we-need-plugin",
+  "version": "4.4.5",
+  "private": true,
+  "description": "Magpie gateway middleware for the WeNeed 4.4.5 seed orientation flow (framed Kimi style example, todo/usage orientation, we-need directive)",
+  "type": "module",
+  "files": [
+    "weneed.middleware.js",
+    "seed.js",
+    "seed.txt",
+    "README.md",
+    "test.mjs"
+  ],
+  "keywords": [
+    "magpie",
+    "magpie-middleware",
+    "magpie-we-need-plugin",
+    "we-need",
+    "dsh-we-need-plugin",
+    "prompt-injection"
+  ],
+  "license": "MIT",
+  "magpie": {
+    "middleware": "./weneed.middleware.js",
+    "options": {
+      "targets": [
+        [
+          "deepseek",
+          "flash"
+        ]
+      ],
+      "match_name": false,
+      "tool_step_reseed": true,
+      "skip_auxiliary": true,
+      "skip_reviewer": true,
+      "audit": true,
+      "gatewayTimeoutMs": 5000,
+      "seed_orientation": "full",
+      "directive": true
+    }
+  },
+  "scripts": {
+    "test": "node test.mjs"
+  }
+}
