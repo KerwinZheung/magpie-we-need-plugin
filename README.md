@@ -17,8 +17,13 @@ request goes upstream. Returning a body replaces the request; returning
 `undefined` leaves it alone.
 
 ```
-magpie plugin add C:\Users\Administrator\Documents\magpie-we-need-plugin
+magpie plugin add github:KerwinZheung/magpie-we-need-plugin
 ```
+
+Install by the GitHub spec, not by a local path: magpie then owns the files and
+can update them. Every management command below uses the plugin's short name
+`magpie-we-need-plugin`, which is the same on Windows, macOS and Linux — no
+user directory or drive letter is involved.
 
 On each request the middleware:
 
@@ -88,8 +93,8 @@ So the plugin ships two halves: an oriented seed example (adapted to the
 directive (measured to work). Either can be disabled.
 
 ```
-magpie plugin options C:\Users\Administrator\Documents\magpie-we-need-plugin '{"directive": false}'
-magpie plugin options C:\Users\Administrator\Documents\magpie-we-need-plugin '{"directive": "Always open reasoning with We need."}'
+magpie plugin options magpie-we-need-plugin '{"directive": false}'
+magpie plugin options magpie-we-need-plugin '{"directive": "Always open reasoning with We need."}'
 ```
 
 ## Options
@@ -97,13 +102,14 @@ magpie plugin options C:\Users\Administrator\Documents\magpie-we-need-plugin '{"
 Read the package's own suggestions:
 
 ```
-magpie plugin options C:\Users\Administrator\Documents\magpie-we-need-plugin
+magpie plugin options magpie-we-need-plugin
 ```
 
-Set them (use the **Windows backslash path**; magpie rejects forward slashes):
+Set them by the plugin name (a local path works too, but then magpie cannot
+update the plugin):
 
 ```
-magpie plugin options C:\Users\Administrator\Documents\magpie-we-need-plugin '{"tool_step_reseed": false}'
+magpie plugin options magpie-we-need-plugin '{"tool_step_reseed": false}'
 ```
 
 | key | default | meaning |
@@ -191,8 +197,10 @@ traffic DSH's plugin cannot reach: codex, and any other agent magpie forwards.
 
 - The seed is injected **per request**, in the request body only. It is not
   written into any session transcript, so you cannot find it in session logs.
-- `magpie plugin options` must be given the backslash path; `plugin rm` likewise.
-- To reload after editing: `plugin off <path>` then `plugin on <path>`.
+- `magpie plugin options`, `plugin rm`, `plugin on` and `plugin off` all take
+  the plugin name `magpie-we-need-plugin`; no filesystem path is needed.
+- To reload after editing: `magpie plugin off magpie-we-need-plugin` then
+  `magpie plugin on magpie-we-need-plugin`.
 - The reviewer skip matters most: DSH's auto-review asks the same model for one
   bare JSON object and parses it with `JSON.parse`. With the directive appended
   to the reviewer's last message the model answers "We need evaluate ...", and
